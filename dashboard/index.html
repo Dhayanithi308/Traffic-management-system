@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Based Adaptive Traffic Signal Control System</title>
+    
+    <!-- Modern Typography & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        
+        <!-- TOP NAVBAR: SMART TRAFFIC CONTROL CENTER HEADER (REQ 2, 4, 28) -->
+        <header class="top-navbar">
+            <div class="header-branding">
+                <span class="system-tag">AI TRAFFIC MANAGEMENT CONTROL CENTER</span>
+                <h1>AI-BASED ADAPTIVE TRAFFIC SIGNAL CONTROL</h1>
+                <p class="header-subtitle">Real-Time Vehicle Detection • Traffic Density Analysis • Automatic Signal Control</p>
+            </div>
+            
+            <div class="header-badges-group">
+                <!-- PROMINENT AUTO MODE BADGE (REQ 3, 4, 28, 39) -->
+                <div class="auto-mode-badge">
+                    <div class="auto-badge-header">
+                        <span class="pulse-indicator"></span>
+                        <strong class="auto-badge-title">AUTO MODE ACTIVE</strong>
+                    </div>
+                    <span class="auto-badge-sub">AI CONTROLLING SIGNAL</span>
+                </div>
+
+                <!-- COMPACT SYSTEM STATUS BAR (REQ 2, 29) -->
+                <div class="system-health-bar">
+                    <div class="health-item"><span class="health-dot active"></span> AI ANALYSIS: <strong>ACTIVE</strong></div>
+                    <div class="health-item"><span class="health-dot active"></span> YOLOv8: <strong>ACTIVE</strong></div>
+                    <div class="health-item"><span class="health-dot active"></span> TRACKING: <strong>ACTIVE</strong></div>
+                    <div class="health-item"><span class="health-dot active"></span> SUMO 1.27.1: <strong>RUNNING</strong></div>
+                    <div class="health-item"><span class="health-dot active"></span> TraCI: <strong>CONNECTED</strong></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- HORIZONTAL ARCHITECTURE VISUAL FLOW (REQ 25, 27) -->
+        <div class="architecture-flow-strip">
+            <div class="flow-step"><span class="flow-dot active"></span><span class="flow-icon">📹</span> CAMERA (AI PERCEPTION)</div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step"><span class="flow-dot active"></span><span class="flow-icon">🔍</span> YOLOv8 DETECTION</div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step"><span class="flow-dot active"></span><span class="flow-icon">📊</span> TRAFFIC DEMAND</div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step"><span class="flow-dot active"></span><span class="flow-icon">🧠</span> AI DECISION</div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step"><span class="flow-dot active"></span><span class="flow-icon">🚦</span> CENTRAL SIGNAL</div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step"><span class="flow-dot active"></span><span class="flow-icon">⚡</span> TraCI INTERFACE</div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step highlight"><span class="flow-dot active"></span><span class="flow-icon">🚗</span> SUMO DIGITAL TWIN</div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step highlight"><span class="flow-dot active"></span><span class="flow-icon">🔄</span> VEHICLES RESPOND</div>
+        </div>
+
+        <!-- LIVE AI EVENT TICKER (REQ 24) -->
+        <div class="live-event-banner">
+            <span class="live-event-dot"></span>
+            <span class="live-event-tag">LIVE AI EVENT:</span>
+            <span id="txtLiveEvent" class="live-event-msg">Monitoring 4-way intersection • Adaptive FSM evaluating traffic density</span>
+        </div>
+
+        <!-- MAIN STAGE: 3-COLUMN MENTOR GRID (WHAT AI SEES -> WHAT AI CONTROLS -> WHY AI DECIDES) -->
+        <section class="main-stage-grid">
+            
+            <!-- COLUMN 1: AI PERCEPTION (CCTV VIDEO + YOLOv8 DETECTION) (REQ 5, 6, 7, 36) -->
+            <div class="video-panel-card">
+                <div class="panel-top-bar">
+                    <div class="panel-title-wrap">
+                        <span class="panel-kicker">SECTION 1 • WHAT THE AI SEES</span>
+                        <h2>AI PERCEPTION</h2>
+                        <span class="panel-subcaption">Real-Time Vehicle Detection</span>
+                    </div>
+                    <div class="video-meta-tags">
+                        <span id="txtVideoFps" class="meta-tag fps">25.0 FPS</span>
+                    </div>
+                </div>
+
+                <!-- 16:9 WIDESCREEN VIDEO CONTAINER -->
+                <div class="video-viewport-wrapper">
+                    <img id="liveVideoFeed" src="/video_feed" alt="Real 4-Way Traffic Intersection with YOLO Tracking" class="main-video-element" />
+                    
+                    <!-- Sleek Top HUD (Req 6) -->
+                    <div class="video-hud-overlay top-hud">
+                        <span class="hud-chip live"><span class="pulse-indicator-sm"></span> AI VISION ACTIVE</span>
+                        <span class="hud-chip model">YOLOv8</span>
+                        <span class="hud-chip tracking">TRACKING ON</span>
+                        <span id="hudFpsVal" class="hud-chip fps-chip">25.0 FPS</span>
+                    </div>
+
+                    <!-- Clean Bottom HUD with Approach Counts (Req 6) -->
+                    <div class="video-hud-overlay bottom-hud">
+                        <span class="hud-count-item">N: <strong id="hudNorth">0</strong></span>
+                        <span class="hud-count-item">S: <strong id="hudSouth">0</strong></span>
+                        <span class="hud-count-item">E: <strong id="hudEast">0</strong></span>
+                        <span class="hud-count-item">W: <strong id="hudWest">0</strong></span>
+                        <span class="hud-count-item total-item">TOTAL: <strong id="hudTotal">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- BOTTOM CLEAN VEHICLE SUMMARY (REQ 6) -->
+                <div class="video-summary-bar">
+                    <div class="summary-metric-item">CARS <strong id="vSumCars">0</strong></div>
+                    <div class="summary-metric-item">BIKES <strong id="vSumBikes">0</strong></div>
+                    <div class="summary-metric-item">BUSES <strong id="vSumBuses">0</strong></div>
+                    <div class="summary-metric-item">TRUCKS <strong id="vSumTrucks">0</strong></div>
+                    <div class="summary-metric-item total">TOTAL <strong id="vSumTotal">0</strong></div>
+                </div>
+
+                <div class="panel-card-footer">
+                    <span>FEED: <strong style="color: var(--accent-blue);">AI PERCEPTION VIDEO</strong></span>
+                    <span>PIPELINE: <strong style="color: var(--accent-green);">REAL-TIME YOLOv8</strong></span>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: LIVE TRAFFIC DIGITAL TWIN (SUMO 1.27.1 + TRACI) (REQ 5, 8, 9, 10, 11, 24, 37) -->
+            <div class="sumo-panel-card">
+                <div class="panel-top-bar">
+                    <div class="panel-title-wrap">
+                        <span class="panel-kicker">SECTION 2 • WHAT THE AI CONTROLS</span>
+                        <h2>LIVE TRAFFIC DIGITAL TWIN</h2>
+                        <span class="panel-subcaption">SUMO 1.27.1 • TraCI Connected • Real-Time</span>
+                    </div>
+                    <div class="sumo-meta-tags">
+                        <span id="txtSumoVehicleCount" class="meta-tag source">SUMO VEHICLES: 0</span>
+                    </div>
+                </div>
+
+                <div class="sumo-viewport-wrapper">
+                    <canvas id="simCanvas" width="560" height="380"></canvas>
+                    
+                    <div class="sumo-hud-legend">
+                        <span class="legend-item"><span class="legend-dot green"></span> GREEN: MOVE</span>
+                        <span class="legend-item"><span class="legend-dot red"></span> RED: STOP / QUEUE</span>
+                        <span class="legend-item"><span class="legend-dot beacon"></span> 🚦 CENTRAL SIGNAL</span>
+                    </div>
+                </div>
+
+                <div class="panel-card-footer">
+                    <span>ENVIRONMENT: <strong style="color: var(--accent-blue);">SUMO 1.27.1</strong></span>
+                    <span>GROUND TRUTH: <strong style="color: var(--accent-green);">TraCI CLOSED-LOOP</strong></span>
+                </div>
+            </div>
+
+            <!-- COLUMN 3: AI TRAFFIC DECISION & CENTRAL SIGNAL (REQ 5, 14, 15, 16, 17, 18, 21, 22) -->
+            <div class="decision-panel-card">
+                <div class="panel-top-bar">
+                    <div class="panel-title-wrap">
+                        <span class="panel-kicker">SECTION 3 • WHY THE AI DECIDES</span>
+                        <h2>AI TRAFFIC DECISION</h2>
+                        <span class="panel-subcaption">Intelligent Adaptive Controller</span>
+                    </div>
+                    <span class="badge-fsm-mode">AUTO ADAPTIVE</span>
+                </div>
+
+                <!-- THE ONE CENTRAL TRAFFIC SIGNAL WITH COMPASS & MOVEMENT STATUS (REQ 5, 15, 16) -->
+                <div class="central-signal-display">
+                    
+                    <!-- Vertical 3-Lamp Signal Housing (Req 15) -->
+                    <div class="signal-housing-vertical">
+                        <div id="lampRed" class="signal-lamp lamp-red"></div>
+                        <div id="lampYellow" class="signal-lamp lamp-yellow"></div>
+                        <div id="lampGreen" class="signal-lamp lamp-green active"></div>
+                    </div>
+
+                    <!-- Signal Metadata & Movement (Req 15) -->
+                    <div class="signal-status-meta">
+                        <span class="signal-micro-heading">CURRENT SIGNAL PHASE</span>
+                        <div id="txtCurrentSignal" class="signal-phase-title">🟢 NS GREEN</div>
+                        
+                        <div class="current-movement-block">
+                            <span class="movement-lead-label">CURRENT MOVEMENT:</span>
+                            <div id="txtActiveDirection" class="signal-active-direction">NORTH ↕ SOUTH</div>
+                        </div>
+
+                        <!-- 4-Approach Real-Time Movement Indicators (Req 15) -->
+                        <div class="movement-status-grid">
+                            <div class="mvt-status-item"><span id="dotMvtNorth" class="mvt-dot green"></span> NORTH ● <strong id="txtMvtNorth">MOVING</strong></div>
+                            <div class="mvt-status-item"><span id="dotMvtSouth" class="mvt-dot green"></span> SOUTH ● <strong id="txtMvtSouth">MOVING</strong></div>
+                            <div class="mvt-status-item"><span id="dotMvtEast" class="mvt-dot red"></span> EAST ● <strong id="txtMvtEast">STOPPED</strong></div>
+                            <div class="mvt-status-item"><span id="dotMvtWest" class="mvt-dot red"></span> WEST ● <strong id="txtMvtWest">STOPPED</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Directional Junction Indicator (Req 16) -->
+                    <div class="signal-compass-indicator" id="signalCompass">
+                        <div class="compass-arm arm-north" id="armNorth"><span class="arm-lbl">N</span><span class="arm-arr">↑</span></div>
+                        <div class="compass-arm arm-south" id="armSouth"><span class="arm-lbl">S</span><span class="arm-arr">↓</span></div>
+                        <div class="compass-arm arm-east" id="armEast"><span class="arm-arr">→</span><span class="arm-lbl">E</span></div>
+                        <div class="compass-arm arm-west" id="armWest"><span class="arm-arr">←</span><span class="arm-lbl">W</span></div>
+                        <div class="compass-beacon-center" id="compassBeacon">🚦</div>
+                    </div>
+                </div>
+
+                <!-- COUNTDOWN TIMERS (REQ 21, 22) -->
+                <div class="decision-stat-row">
+                    <div class="decision-stat-box">
+                        <span class="stat-lbl">GREEN TIME REMAINING</span>
+                        <strong id="txtTimeRemaining" class="stat-val countdown-val">00:48</strong>
+                    </div>
+                    <div class="decision-stat-box">
+                        <span class="stat-lbl">NEXT AI EVALUATION</span>
+                        <strong id="txtNextEval" class="stat-val eval-val">00:15</strong>
+                    </div>
+                </div>
+
+                <!-- REAL-TIME DEMAND COMPARISON (REQ 13, 18) -->
+                <div class="demand-comparison-box">
+                    <div class="demand-row" id="demandRowNS">
+                        <div class="demand-info">
+                            <span class="demand-name">NORTH + SOUTH</span>
+                            <span id="txtNSDemandText" class="demand-veh-count">0 vehicles • 0 queued</span>
+                        </div>
+                        <strong id="txtNSDemandTag" class="demand-score-pill tag-low">LOW DEMAND</strong>
+                    </div>
+                    
+                    <div class="demand-row" id="demandRowEW">
+                        <div class="demand-info">
+                            <span class="demand-name">EAST + WEST</span>
+                            <span id="txtEWDemandText" class="demand-veh-count">0 vehicles • 0 queued</span>
+                        </div>
+                        <strong id="txtEWDemandTag" class="demand-score-pill tag-low">LOW DEMAND</strong>
+                    </div>
+                </div>
+
+                <!-- AI DECISION ACTION BOX (REQ 14, 17) -->
+                <div class="decision-action-box">
+                    <div class="action-header">
+                        <span class="action-lbl">AI DECISION:</span>
+                        <span id="txtDecisionTitle" class="action-badge continue">NS GREEN PRIORITY</span>
+                    </div>
+                    <p id="txtDecisionReason" class="action-reason-text">
+                        "North-South traffic requires priority."
+                    </p>
+                </div>
+
+                <!-- TIMING SPECIFICATION CHIPS (REQ 17, 18) -->
+                <div class="timing-chips-footer">
+                    <span>Min: <strong>30s</strong></span>
+                    <span>Max: <strong>120s</strong></span>
+                    <span>Yellow: <strong>5s</strong></span>
+                    <span>All-Red: <strong>2s</strong></span>
+                    <span>Threshold: <strong>1.5x</strong></span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECOND STAGE: FOUR APPROACH CARDS (NORTH, SOUTH, EAST, WEST) (REQ 12, 19, 20) -->
+        <section class="approaches-row">
+            
+            <!-- NORTH -->
+            <div class="approach-tile" id="tileNorth">
+                <div class="tile-header">
+                    <h3>NORTH APPROACH</h3>
+                    <span id="sigTagNorth" class="approach-light-tag green">GREEN</span>
+                </div>
+                <div class="tile-body">
+                    <div class="tile-count"><strong id="vNorthCount">0</strong> <span>Vehicles</span></div>
+                    <div class="tile-queue">Queue: <strong id="vNorthQueue">0</strong> veh • Wait: <span id="vNorthWait">0.0s</span></div>
+                    <div class="tile-density">Density: <span id="vNorthDensity" class="density-tag low">LOW</span></div>
+                    <div class="tile-classes" id="vNorthClasses">Car: 0 | Moto: 0 | Bus: 0</div>
+                </div>
+            </div>
+
+            <!-- SOUTH -->
+            <div class="approach-tile" id="tileSouth">
+                <div class="tile-header">
+                    <h3>SOUTH APPROACH</h3>
+                    <span id="sigTagSouth" class="approach-light-tag green">GREEN</span>
+                </div>
+                <div class="tile-body">
+                    <div class="tile-count"><strong id="vSouthCount">0</strong> <span>Vehicles</span></div>
+                    <div class="tile-queue">Queue: <strong id="vSouthQueue">0</strong> veh • Wait: <span id="vSouthWait">0.0s</span></div>
+                    <div class="tile-density">Density: <span id="vSouthDensity" class="density-tag low">LOW</span></div>
+                    <div class="tile-classes" id="vSouthClasses">Car: 0 | Moto: 0 | Bus: 0</div>
+                </div>
+            </div>
+
+            <!-- EAST -->
+            <div class="approach-tile" id="tileEast">
+                <div class="tile-header">
+                    <h3>EAST APPROACH</h3>
+                    <span id="sigTagEast" class="approach-light-tag red">RED</span>
+                </div>
+                <div class="tile-body">
+                    <div class="tile-count"><strong id="vEastCount">0</strong> <span>Vehicles</span></div>
+                    <div class="tile-queue">Queue: <strong id="vEastQueue">0</strong> veh • Wait: <span id="vEastWait">0.0s</span></div>
+                    <div class="tile-density">Density: <span id="vEastDensity" class="density-tag high">HIGH</span></div>
+                    <div class="tile-classes" id="vEastClasses">Car: 0 | Moto: 0 | Bus: 0</div>
+                </div>
+            </div>
+
+            <!-- WEST -->
+            <div class="approach-tile" id="tileWest">
+                <div class="tile-header">
+                    <h3>WEST APPROACH</h3>
+                    <span id="sigTagWest" class="approach-light-tag red">RED</span>
+                </div>
+                <div class="tile-body">
+                    <div class="tile-count"><strong id="vWestCount">0</strong> <span>Vehicles</span></div>
+                    <div class="tile-queue">Queue: <strong id="vWestQueue">0</strong> veh • Wait: <span id="vWestWait">0.0s</span></div>
+                    <div class="tile-density">Density: <span id="vWestDensity" class="density-tag low">LOW</span></div>
+                    <div class="tile-classes" id="vWestClasses">Car: 0 | Moto: 0 | Bus: 0</div>
+                </div>
+            </div>
+
+            <!-- CENTER INTERSECTION (CROSSING) -->
+            <div class="approach-tile intersection-tile" id="tileCenter">
+                <div class="tile-header">
+                    <h3>CENTER INTERSECTION</h3>
+                    <span id="sigTagCenter" class="approach-light-tag center-tag">JUNCTION</span>
+                </div>
+                <div class="tile-body">
+                    <div class="tile-count"><strong id="vCenterCount">0</strong> <span>Crossing</span></div>
+                    <div class="tile-density">Conflict Zone: <span class="density-tag clear">ACTIVE</span></div>
+                    <div class="tile-classes">Excl. from queue sums</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- THIRD STAGE: RECENT AI ACTIONS + WHY DID AI CHANGE SIGNAL (REQ 23, 25) -->
+        <section class="summary-and-explanation-grid">
+            
+            <!-- RECENT AI ACTIONS (REQ 23) -->
+            <div class="recent-actions-card">
+                <div class="card-headline">
+                    <h4>RECENT AI ACTIONS</h4>
+                    <span class="badge-history">LATEST DECISIONS</span>
+                </div>
+                <div id="recentActionsList" class="recent-actions-list">
+                    <div class="recent-action-row">
+                        <span class="action-time">--:--:--</span>
+                        <span class="action-phase-badge phase-ns">NS GREEN</span>
+                        <span class="action-reason-desc">System active • Monitoring queues</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY DID THE AI CHANGE THE SIGNAL? (REQ 25) -->
+            <div class="explanation-card">
+                <div class="card-headline">
+                    <h4>WHY DID THE AI CHANGE THE SIGNAL?</h4>
+                    <span class="badge-eval">ADAPTIVE RATIONALE</span>
+                </div>
+                <p id="txtLongExplanation" class="explanation-body">
+                    "Traffic demand across all four approaches is continuously analyzed using queue lengths and waiting times from TraCI. The adaptive signal controller ensures minimum green (30s) and switches when opposing demand reaches the 1.5x hysteresis threshold."
+                </p>
+                <div class="explanation-metadata-footer">
+                    <span>Hysteresis: <strong>1.5x Ratio</strong></span>
+                    <span>Anti-Starvation: <strong>90s Max Red Wait</strong></span>
+                    <span>Safe Yellow: <strong>5s Buffer</strong></span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FOURTH STAGE: HOW THE AI WORKS (EDUCATIONAL MENTOR SECTION) (REQ 26) -->
+        <section class="how-it-works-card">
+            <div class="card-headline">
+                <h3>HOW THE AI TRAFFIC MANAGEMENT SYSTEM WORKS</h3>
+                <span class="badge-fsm-mode">END-TO-END PIPELINE</span>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card"><span class="step-num">1</span><p><strong>Video Capture:</strong> Traffic video stream is ingested into OpenCV at 25 FPS.</p></div>
+                <div class="step-card"><span class="step-num">2</span><p><strong>YOLOv8 Detection:</strong> Identifies road vehicles (Cars, Motorcycles, Buses, Trucks, Bicycles).</p></div>
+                <div class="step-card"><span class="step-num">3</span><p><strong>Centroid Tracking:</strong> Assigns persistent IDs to track vehicles across frame boundaries.</p></div>
+                <div class="step-card"><span class="step-num">4</span><p><strong>Approach Partitioning:</strong> Classifies detections into North, South, East, and West approaches.</p></div>
+                <div class="step-card"><span class="step-num">5</span><p><strong>Density &amp; Queue Estimation:</strong> Measures queue depth, waiting times, and approaching vehicles.</p></div>
+                <div class="step-card"><span class="step-num">6</span><p><strong>Adaptive Controller:</strong> Balances demand between North-South and East-West with a 1.5x threshold.</p></div>
+                <div class="step-card"><span class="step-num">7</span><p><strong>Safe Boundaries:</strong> Guarantees 30s minimum green, 120s maximum green, and 5s yellow clearance.</p></div>
+                <div class="step-card"><span class="step-num">8</span><p><strong>TraCI Actuation:</strong> Actuates traffic signal TL0 in SUMO; vehicles physically respond in real time.</p></div>
+            </div>
+        </section>
+
+        <!-- FIFTH STAGE: ADVANCED / TEST CONTROLS (COLLAPSED ACCORDION) (REQ 3, 28, 39) -->
+        <details class="advanced-controls-details">
+            <summary class="advanced-controls-summary">
+                <span>⚙️ ADVANCED SYSTEM CONTROLS (TESTING &amp; DEBUGGING ONLY)</span>
+                <span class="advanced-toggle-hint">Click to expand</span>
+            </summary>
+            <div class="advanced-controls-body">
+                <div class="adv-control-group">
+                    <label>Control Mode Override:</label>
+                    <button id="btnModeAuto" class="btn-adv active" onclick="switchControlMode('AI_ADAPTIVE')">AI ADAPTIVE (AUTOMATIC)</button>
+                    <button id="btnModeFixed" class="btn-adv" onclick="switchControlMode('FIXED_TIME')">FIXED-TIME (30s/30s)</button>
+                </div>
+                <div class="adv-telemetry-info">
+                    <span>Note: In normal mentor demonstrations, the system operates 100% automatically under AI Adaptive control without human intervention.</span>
+                </div>
+            </div>
+        </details>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Additional Traffic Light Program for Adaptive Signal Control -->
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="TL0" type="static" programID="adaptive_program" offset="0">
+        <!-- Phase 0: North-South Green -->
+        <phase duration="30" state="GGGggrrrrrGGGggrrrrr"/>
+        <!-- Phase 1: North-South Yellow -->
+        <phase duration="3"  state="yyyyyrrrrryyyyyrrrrr"/>
+        <!-- Phase 2: All Red Clearance -->
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrr"/>
+        <!-- Phase 3: East-West Green -->
+        <phase duration="30" state="rrrrrGGGggrrrrrGGGgg"/>
+        <!-- Phase 4: East-West Yellow -->
+        <phase duration="3"  state="rrrrryyyyyrrrrryyyyy"/>
+        <!-- Phase 5: All Red Clearance -->
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+</additional>

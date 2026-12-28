@@ -1,0 +1,28 @@
+# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local runtime data
+database/*.db
+database/*.sqlite*
+*.log
+
+# Video and scratch assets
+scratch/
+video/*.mp4
+video/*.avi
+video/*.mov
+video/*.mkv
+
+# SUMO generated output
+*.log
+*.out.xml
+*.rou.alt.xml
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/

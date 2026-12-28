@@ -1,0 +1,23 @@
+# Core Backend & API
+Flask>=3.0.0
+Flask-CORS>=4.0.0
+requests>=2.31.0
+
+# Computer Vision & AI
+opencv-python>=4.8.0
+ultralytics>=8.0.0
+torch
+torchvision
+pillow>=10.0.0
+
+# Numerical Processing & Analytics
+numpy
+pandas
+matplotlib
+
+# Simulation
+traci
+sumolib
+
+# Utilities
+python-dotenv>=1.0.0

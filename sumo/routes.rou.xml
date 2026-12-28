@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Vehicle Routes and Continuous Asymmetric Traffic Demand Flows for 4-Way SUMO Simulation -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Vehicle Types with distinctive colors and physical characteristics -->
+    <!-- Car: Emerald Green, fast, responsive -->
+    <vType id="car" vClass="passenger" accel="3.0" decel="4.5" sigma="0.5" length="4.5" minGap="2.5" maxSpeed="13.89" color="34,197,94"/>
+    <!-- Motorcycle: Amber/Yellow, nimble -->
+    <vType id="motorcycle" vClass="motorcycle" accel="4.0" decel="5.5" sigma="0.5" length="2.2" minGap="1.5" maxSpeed="15.0" color="234,179,8"/>
+    <!-- Bus: Cyan/Blue, large public transit -->
+    <vType id="bus" vClass="bus" accel="1.5" decel="3.5" sigma="0.5" length="12.0" minGap="3.0" maxSpeed="11.11" color="56,189,248"/>
+    <!-- Truck: Crimson/Red, heavy freight -->
+    <vType id="truck" vClass="truck" accel="1.2" decel="3.0" sigma="0.5" length="9.0" minGap="3.5" maxSpeed="10.0" color="239,68,68"/>
+
+    <!-- 4-Way Intersection Route Definitions -->
+    <!-- North Approach Routes -->
+    <route id="r_NS_straight" edges="N2C C2S"/>
+    <route id="r_NS_left"     edges="N2C C2E"/>
+    <route id="r_NS_right"    edges="N2C C2W"/>
+
+    <!-- South Approach Routes -->
+    <route id="r_SN_straight" edges="S2C C2N"/>
+    <route id="r_SN_left"     edges="S2C C2W"/>
+    <route id="r_SN_right"    edges="S2C C2E"/>
+
+    <!-- East Approach Routes -->
+    <route id="r_EW_straight" edges="E2C C2W"/>
+    <route id="r_EW_left"     edges="E2C C2S"/>
+    <route id="r_EW_right"    edges="E2C C2N"/>
+
+    <!-- West Approach Routes -->
+    <route id="r_WE_straight" edges="W2C C2E"/>
+    <route id="r_WE_left"     edges="W2C C2N"/>
+    <route id="r_WE_right"    edges="W2C C2S"/>
+
+    <!-- ============================================================== -->
+    <!-- BASE CONTINUOUS FLOWS (Full 0 - 7200s: Intersection never empty)-->
+    <!-- ============================================================== -->
+
+    <!-- Baseline North Flow (Continuous) -->
+    <flow id="f_base_north_car"  type="car"        route="r_NS_straight" begin="0" end="7200" vehsPerHour="140"/>
+    <flow id="f_base_north_moto" type="motorcycle" route="r_NS_straight" begin="0" end="7200" vehsPerHour="40"/>
+
+    <!-- Baseline South Flow (Continuous) -->
+    <flow id="f_base_south_car"  type="car"        route="r_SN_straight" begin="0" end="7200" vehsPerHour="120"/>
+    <flow id="f_base_south_moto" type="motorcycle" route="r_SN_straight" begin="0" end="7200" vehsPerHour="30"/>
+
+    <!-- Baseline East Flow (Continuous) -->
+    <flow id="f_base_east_car"   type="car"        route="r_EW_straight" begin="0" end="7200" vehsPerHour="80"/>
+    <flow id="f_base_east_bus"   type="bus"        route="r_EW_straight" begin="0" end="7200" vehsPerHour="20"/>
+
+    <!-- Baseline West Flow (Continuous) -->
+    <flow id="f_base_west_car"   type="car"        route="r_WE_straight" begin="0" end="7200" vehsPerHour="80"/>
+    <flow id="f_base_west_truck" type="truck"      route="r_WE_straight" begin="0" end="7200" vehsPerHour="20"/>
+
+    <!-- ============================================================== -->
+    <!-- DYNAMIC SURGE 1: (0 - 360s) NORTH: HIGH, SOUTH: MED, EW: LOW     -->
+    <!-- AI should give green priority to NORTH + SOUTH                  -->
+    <!-- ============================================================== -->
+    <flow id="f_s1_north_heavy"  type="car"   route="r_NS_straight" begin="10"  end="360" vehsPerHour="420"/>
+    <flow id="f_s1_north_left"   type="car"   route="r_NS_left"     begin="15"  end="360" vehsPerHour="110"/>
+    <flow id="f_s1_north_bus"    type="bus"   route="r_NS_straight" begin="20"  end="360" vehsPerHour="50"/>
+    <flow id="f_s1_south_med"    type="car"   route="r_SN_straight" begin="10"  end="360" vehsPerHour="280"/>
+    <flow id="f_s1_south_left"   type="car"   route="r_SN_left"     begin="25"  end="360" vehsPerHour="80"/>
+
+    <!-- ============================================================== -->
+    <!-- DYNAMIC SURGE 2: (360 - 720s) EAST: HIGH, WEST: HIGH, NS: LOW   -->
+    <!-- AI should transition priority to EAST + WEST                    -->
+    <!-- ============================================================== -->
+    <flow id="f_s2_east_heavy"   type="car"   route="r_EW_straight" begin="360" end="720" vehsPerHour="450"/>
+    <flow id="f_s2_east_left"    type="car"   route="r_EW_left"     begin="365" end="720" vehsPerHour="120"/>
+    <flow id="f_s2_east_bus"     type="bus"   route="r_EW_straight" begin="370" end="720" vehsPerHour="50"/>
+    <flow id="f_s2_west_heavy"   type="car"   route="r_WE_straight" begin="360" end="720" vehsPerHour="380"/>
+    <flow id="f_s2_west_left"    type="car"   route="r_WE_left"     begin="375" end="720" vehsPerHour="90"/>
+
+    <!-- ============================================================== -->
+    <!-- DYNAMIC SURGE 3: (720 - 1080s) NORTH: HIGH, SOUTH: HIGH, EW: LOW-->
+    <!-- Dynamic alternating surges through the rest of the simulation   -->
+    <!-- ============================================================== -->
+    <flow id="f_s3_north_surge"  type="car"   route="r_NS_straight" begin="720" end="1080" vehsPerHour="440"/>
+    <flow id="f_s3_south_surge"  type="car"   route="r_SN_straight" begin="720" end="1080" vehsPerHour="360"/>
+
+    <!-- DYNAMIC SURGE 4: (1080 - 1440s) EAST-WEST SURGE -->
+    <flow id="f_s4_east_surge"   type="car"   route="r_EW_straight" begin="1080" end="1440" vehsPerHour="450"/>
+    <flow id="f_s4_west_surge"   type="car"   route="r_WE_straight" begin="1080" end="1440" vehsPerHour="400"/>
+
+    <!-- DYNAMIC SURGE 5: (1440 - 7200s) ALTERNATING CYCLES -->
+    <flow id="f_s5_north_alt"    type="car"   route="r_NS_straight" begin="1440" end="7200" vehsPerHour="280"/>
+    <flow id="f_s5_east_alt"     type="car"   route="r_EW_straight" begin="1620" end="7200" vehsPerHour="280"/>
+
+</routes>
